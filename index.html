@@ -61,9 +61,10 @@
   .totalbar .amt{font-size:16px;}
   /* terms */
   .terms{margin-top:20px;}
-  .terms .row{display:flex; gap:10px; margin-bottom:6px;}
-  .terms .k{font-weight:700; font-size:12px; min-width:120px; color:var(--ink);}
-  .terms .v textarea{font-size:12px; color:var(--mute); min-height:34px;}
+  .terms .row{display:flex; gap:10px; margin-bottom:6px; align-items:flex-start;}
+  .terms .k{font-weight:700; font-size:12px; min-width:110px; color:var(--ink); padding-top:3px;}
+  .terms .v{flex:1;}
+  .terms .v textarea{font-size:12px; color:var(--mute); min-height:18px; overflow:hidden;}
   .foot{border-top:1px solid var(--line); margin-top:18px; padding-top:8px; font-size:13px;}
   .foot b{color:var(--accent);}
   /* action bar */
@@ -181,6 +182,11 @@ function recalc(){
   document.getElementById('amtdue').textContent = money(t);
 }
 
+// auto-grow every textarea so full text shows (and never clips in the PDF)
+function grow(t){ t.style.height='auto'; t.style.height=(t.scrollHeight)+'px'; }
+function wireGrow(){ document.querySelectorAll('textarea').forEach(t=>{ grow(t); t.addEventListener('input',()=>grow(t)); }); }
+wireGrow();
+
 document.getElementById('addline').addEventListener('click', ()=>addRow());
 
 // default date = today
@@ -197,6 +203,7 @@ document.getElementById('download').addEventListener('click', ()=>{
   const inv = document.getElementById('invoice');
   const client = (document.querySelectorAll('.cols .strong input')[1].value || 'Invoice').trim();
   const no = (document.getElementById('invno').value||'').trim();
+  document.querySelectorAll('textarea').forEach(grow);
   inv.classList.add('capturing');
   const opt = {
     margin:[0.4,0.45,0.4,0.45],
